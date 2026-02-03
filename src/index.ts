@@ -1,5 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
+import clientRoutes from "./routes/client.routes";
+
 
 dotenv.config();
 
@@ -13,6 +15,8 @@ app.get("/health", (_req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+app.use(clientRoutes);
 
 const PORT = process.env.PORT || 3001;
 
